@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>NightShift Vending | 21+ Bar Vending Machines</title>
+  <meta name="description" content="NightShift Vending installs and services 21+ vending machines for bars: nicotine pouches, vapes, chargers, cables, and convenience accessories. No hassle, revenue share available." />
+  <style>
+    :root{
+      --bg:#0b0f17;
+      --card:#121a2a;
+      --text:#e8edf7;
+      --muted:#a9b3c7;
+      --accent:#6ae4ff;
+      --accent2:#7c5cff;
+      --border:rgba(255,255,255,.10);
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+      --radius:16px;
+      --max:1100px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background: radial-gradient(900px 500px at 20% 0%, rgba(124,92,255,.22), transparent 60%),
+                  radial-gradient(900px 500px at 80% 0%, rgba(106,228,255,.18), transparent 60%),
+                  var(--bg);
+      color:var(--text);
+      line-height:1.5;
+    }
+    a{color:inherit}
+    .wrap{max-width:var(--max); margin:0 auto; padding:24px}
+    header{
+      display:flex; align-items:center; justify-content:space-between; gap:16px;
+      padding:18px 0 8px;
+    }
+    .logo{
+      display:flex; align-items:center; gap:12px; text-decoration:none;
+    }
+    .mark{
+      width:42px; height:42px; border-radius:12px;
+      background: linear-gradient(135deg, var(--accent2), var(--accent));
+      box-shadow: var(--shadow);
+    }
+    .brand{
+      display:flex; flex-direction:column;
+    }
+    .brand b{font-size:16px; letter-spacing:.3px}
+    .brand span{font-size:12px; color:var(--muted)}
+    nav{display:flex; gap:14px; flex-wrap:wrap}
+    nav a{
+      text-decoration:none;
+      padding:10px 12px;
+      border:1px solid transparent;
+      border-radius:12px;
+      color:var(--muted);
+    }
+    nav a:hover{border-color:var(--border); color:var(--text)}
+    .hero{
+      padding:40px 0 18px;
+      display:grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap:22px;
+      align-items:stretch;
+    }
+    @media (max-width: 900px){
+      .hero{grid-template-columns:1fr; padding-top:24px}
+    }
+    .panel{
+      background: rgba(18,26,42,.85);
+      border:1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding:24px;
+    }
+    h1{
+      margin:0 0 10px;
+      font-size:40px;
+      line-height:1.1;
+      letter-spacing:-.5px;
+    }
+    @media (max-width: 500px){
+      h1{font-size:32px}
+    }
+    .sub{
+      margin:0 0 18px;
+      color:var(--muted);
+      font-size:16px;
+    }
+    .badges{
+      display:flex; gap:10px; flex-wrap:wrap; margin:14px 0 18px;
+    }
+    .badge{
+      font-size:12px;
+      padding:8px 10px;
+      border:1px solid var(--border);
+      border-radius:999px;
+      color:var(--text);
+      background: rgba(255,255,255,.03);
+    }
+    .ctaRow{display:flex; gap:12px; flex-wrap:wrap; margin-top:14px}
+    .btn{
+      display:inline-block;
+      padding:12px 14px;
+      border-radius:14px;
+      border:1px solid var(--border);
+      text-decoration:none;
+      font-weight:600;
+    }
+    .btnPrimary{
+      background: linear-gradient(135deg, var(--accent2), var(--accent));
+      color:#06101a;
+      border:none;
+    }
+    .btnPrimary:hover{filter:brightness(1.05)}
+    .btn:hover{transform: translateY(-1px)}
+    .grid3{
+      display:grid;
+      grid-template-columns: repeat(3,1fr);
+      gap:14px;
+      margin-top:14px;
+    }
+    @media (max-width: 900px){ .grid3{grid-template-columns:1fr} }
+    .card{
+      background: rgba(255,255,255,.03);
+      border:1px solid var(--border);
+      border-radius: var(--radius);
+      padding:16px;
+      min-height: 120px;
+    }
+    .card h3{margin:0 0 6px; font-size:16px}
+    .card p{margin:0; color:var(--muted); font-size:14px}
+    section{padding:18px 0}
+    h2{margin:0 0 10px; font-size:22px}
+    ul{margin:10px 0 0; padding-left:18px; color:var(--muted)}
+    .twoCol{
+      display:grid; grid-template-columns:1fr 1fr; gap:14px;
+    }
+    @media (max-width: 900px){ .twoCol{grid-template-columns:1fr} }
+    .steps ol{margin:10px 0 0; padding-left:18px; color:var(--muted)}
+    .fineprint{
+      font-size:12px;
+      color:var(--muted);
+      border-top:1px solid var(--border);
+      margin-top:18px;
+      padding-top:14px;
+    }
+    .contactGrid{
+      display:grid; grid-template-columns: 1fr 1fr; gap:14px;
+      align-items:start;
+    }
+    @media (max-width:900px){ .contactGrid{grid-template-columns:1fr} }
+    label{display:block; font-size:12px; color:var(--muted); margin:8px 0 6px}
+    input, textarea{
+      width:100%;
+      background: rgba(255,255,255,.03);
+      border:1px solid var(--border);
+      border-radius: 12px;
+      padding:12px;
+      color:var(--text);
+      outline:none;
+    }
+    textarea{min-height:120px; resize:vertical}
+    .note{font-size:13px; color:var(--muted); margin-top:10px}
+    footer{padding:24px 0 40px; color:var(--muted); font-size:12px}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="logo" href="#top" aria-label="NightShift Vending Home">
+        <div class="mark"></div>
+        <div class="brand">
+          <b>NightShift Vending</b>
+          <span>21+ Bar Vending Machines • Oklahoma</span>
+        </div>
+      </a>
+      <nav>
+        <a href="#how">How It Works</a>
+        <a href="#products">What We Stock</a>
+        <a href="#owners">For Bar Owners</a>
+        <a href="#contact">Get a Quote</a>
+      </nav>
+    </header>
+
+    <main id="top" class="hero">
+      <div class="panel">
+        <h1>Make more per customer.<br/>Keep them in your bar.</h1>
+        <p class="sub">
+          We install and service <b>21+ vending machines</b> for bars and clubs—nicotine pouches, disposables,
+          chargers/cables, and convenience accessories. You get a revenue share or flat rent. We handle the rest.
+        </p>
+
+        <div class="badges">
+          <div class="badge">21+ Venue Only</div>
+          <div class="badge">Cashless Payments</div>
+          <div class="badge">Remote Inventory Tracking</div>
+          <div class="badge">Weekly Service Available</div>
+        </div>
+
+        <div class="ctaRow">
+          <a class="btn btnPrimary" href="#contact">Request Installation</a>
+          <a class="btn" href="#owners">See Owner Benefits</a>
+        </div>
+
+        <div class="grid3" style="margin-top:18px;">
+          <div class="card">
+            <h3>Fast Setup</h3>
+            <p>We can survey your location, recommend a machine size, and get you live quickly.</p>
+          </div>
+          <div class="card">
+            <h3>No Hassle</h3>
+            <p>We stock, service, and handle issues. You focus on running your bar.</p>
+          </div>
+          <div class="card">
+            <h3>Built for Bars</h3>
+            <p>Secure, high-visibility placement with clear product pricing and quick checkout.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2>What we offer</h2>
+        <ul>
+          <li>Nicotine pouches (e.g., ZYN-style products)</li>
+          <li>Disposable vapes (select top sellers)</li>
+          <li>USB-C / Lightning / Micro USB cables</li>
+          <li>Wall blocks & car chargers</li>
+          <li>510 batteries & accessories (optional)</li>
+          <li>E-liquid / juice (only if your bar’s crowd demands it)</li>
+        </ul>
+
+        <div class="fineprint">
+          <b>Compliance:</b> Our machines are placed only in locations where persons under 21 are not admitted.
+          Product availability varies by location and compliance requirements.
+        </div>
+      </div>
+    </main>
+
+    <section id="how">
+      <div class="panel steps">
+        <h2>How it works</h2>
+        <div class="twoCol">
+          <div class="card">
+            <h3>1) We verify the venue</h3>
+            <p>We confirm your bar is strictly 21+ and identify the best high-traffic placement (near patio, restroom hall, or exit).</p>
+          </div>
+          <div class="card">
+            <h3>2) Choose your payout</h3>
+            <p>Pick a monthly rent or a revenue share. Either way, it’s extra income with zero staff time.</p>
+          </div>
+          <div class="card">
+            <h3>3) Install & stock</h3>
+            <p>We install the machine, set pricing, and stock proven sellers based on your crowd.</p>
+          </div>
+          <div class="card">
+            <h3>4) We service it</h3>
+            <p>We restock, handle payment issues, and swap slow products for faster movers.</p>
+          </div>
+        </div>
+
+        <ol>
+          <li><b>30-day pilot:</b> We run a trial and optimize the product mix.</li>
+          <li><b>Ongoing service:</b> Weekly/bi-weekly restock depending on sales volume.</li>
+          <li><b>Reporting:</b> You get simple sales summaries (optional).</li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="products">
+      <div class="panel">
+        <h2>What we stock (simple, proven, profitable)</h2>
+        <div class="twoCol">
+          <div class="card">
+            <h3>Top Sellers</h3>
+            <p>Nicotine pouches, disposables, and chargers/cables are the highest-turn items in bar environments.</p>
+          </div>
+          <div class="card">
+            <h3>Optional Add-Ons</h3>
+            <p>510 batteries, pods/coils, and e-liquid only if your customers consistently ask for it.</p>
+          </div>
+        </div>
+        <p class="note">
+          We keep SKUs tight (usually 10–18) so the machine stays stocked and the products turn fast.
+        </p>
+      </div>
+    </section>
+
+    <section id="owners">
+      <div class="panel">
+        <h2>For bar owners</h2>
+        <div class="twoCol">
+          <div class="card">
+            <h3>Why bars love it</h3>
+            <ul>
+              <li>Customers don’t leave to go to the store</li>
+              <li>Extra revenue with no labor</li>
+              <li>Impulse buys drive strong weekly sales</li>
+              <li>Clean, professional equipment—no “sketchy counter sales”</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>What we need from you</h3>
+            <ul>
+              <li>Strict 21+ entry policy</li>
+              <li>A visible location and standard power access</li>
+              <li>Permission to place the machine under camera coverage</li>
+              <li>A simple written agreement (we provide it)</li>
+            </ul>
+          </div>
+        </div>
+        <p class="note">
+          Want a fast answer? If your bar does solid weekend traffic, this usually works.
+          If it’s a slow spot, we’ll tell you straight.
+        </p>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="panel">
+        <h2>Request an installation quote</h2>
+        <div class="contactGrid">
+          <div>
+            <p class="sub" style="margin-top:0;">
+              Fill this out and we’ll reach out with a quick plan: machine size, placement, product mix, and payout option.
+            </p>
+
+            <!-- NOTE: This form is "static" until you connect it to an email service.
+                 Easy option: replace the form action with a Formspree endpoint or your CRM form URL. -->
+            <form action="#" method="post" onsubmit="alert('TODO: Connect this form to email/CRM. For now, copy the details and text/call Scotty.'); return false;">
+              <label for="venue">Bar / Venue Name</label>
+              <input id="venue" name="venue" placeholder="Example: Joe’s Bar & Grill" />
+
+              <label for="city">City</label>
+              <input id="city" name="city" placeholder="Enid / OKC / etc." />
+
+              <label for="contactName">Your Name</label>
+              <input id="contactName" name="contactName" placeholder="Owner / Manager name" />
+
+              <label for="phone">Best Phone Number</label>
+              <input id="phone" name="phone" placeholder="(###) ###-####" />
+
+              <label for="traffic">Typical busy nights</label>
+              <input id="traffic" name="traffic" placeholder="Example: Fri/Sat, 200+ customers" />
+
+              <label for="message">Anything we should know?</label>
+              <textarea id="message" name="message" placeholder="21+ only? smoking patio? where would you like it placed?"></textarea>
+
+              <div class="ctaRow">
+                <button class="btn btnPrimary" type="submit">Submit Request</button>
+                <a class="btn" href="tel:15804787543">Call Scotty</a>
+              </div>
+
+              <p class="note"><b>TODO:</b> Replace the phone number above with your business line if you want a dedicated number.</p>
+            </form>
+          </div>
+
+          <div class="card">
+            <h3>Contact</h3>
+            <p style="margin:0; color:var(--muted);">
+              <b>NightShift Vending</b><br/>
+              Serving Enid & surrounding Oklahoma areas<br/><br/>
+              <b>Call/Text:</b> (580) 478-7543<br/>
+              <b>Email:</b> TODO@yourdomain.com<br/><br/>
+              <b>Hours:</b> Mon–Sat 8:00 AM – 6:00 PM
+            </p>
+            <div class="fineprint">
+              <b>21+ only:</b> We do not place machines in any location where persons under 21 are admitted.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      © <span id="year"></span> NightShift Vending. All rights reserved.
+    </footer>
+  </div>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
